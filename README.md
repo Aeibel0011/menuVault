@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MenuVault — Premium QR Restaurant Digital Menu SaaS
 
-## Getting Started
+A production-ready premium digital menu platform for restaurants with three integrated systems:
 
-First, run the development server:
+1. **Customer QR Menu** — Cinematic food presentation with glassmorphism UI
+2. **Restaurant Owner Dashboard** — Simple, touch-friendly menu controls
+3. **Super Admin Dashboard** — Enterprise SaaS management experience
+
+## Tech Stack
+
+- Next.js 15+ App Router
+- React 19 + TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- Firebase (Auth, Firestore, Storage) — ready to configure
+- QR Code generation (qrcode.react)
+- Recharts (admin analytics)
+
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Description |
+|-------|-------------|
+| `/` | SaaS landing page |
+| `/menu/maison-aurum` | Demo customer menu |
+| `/menu/maison-aurum/scan` | QR scan simulation |
+| `/owner` | Restaurant owner dashboard |
+| `/owner/menu` | Menu price & availability controls |
+| `/owner/qr` | QR code preview |
+| `/owner/support` | WhatsApp support |
+| `/admin` | Super admin dashboard |
 
-## Learn More
+## Firebase Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy `.env.example` to `.env.local`
+2. Add your Firebase project credentials
+3. Deploy Firestore rules for the `restaurants` collection
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/              # Next.js App Router pages
+├── components/
+│   ├── ui/           # Shared UI library
+│   ├── menu/         # Customer menu components
+│   ├── owner/        # Owner dashboard components
+│   ├── admin/        # Admin dashboard components
+│   └── animations/   # Framer Motion system
+├── constants/        # Routes, animations, app config
+├── data/             # Demo restaurant content
+├── hooks/            # Reusable React hooks
+├── lib/
+│   ├── firebase/     # Firebase integration
+│   └── utils.ts      # Utilities (cn, formatPrice)
+└── types/            # TypeScript definitions
+```
 
-## Deploy on Vercel
+## Demo Restaurant
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Maison Aurum** — Contemporary European fine dining in Mumbai with 16 menu items across 5 categories.
